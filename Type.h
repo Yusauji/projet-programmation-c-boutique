@@ -5,8 +5,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-/* == CONSTANTES METIER == */
-
 /* TVA appliquee sur le montant HT apres remise */
 #define TVA 0.20f
 
@@ -45,9 +43,6 @@
 #define CAPACITE_INIT_LIGNES     4
 #define CAPACITE_INIT_COMMANDES  2
 
-/* ================================================================
- *  STRUCTURES DE DONNEES
- * ================================================================ */
 
 /* - Date - */
 typedef struct {
