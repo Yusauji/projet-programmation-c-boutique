@@ -5,9 +5,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-/* ================================================================
- *  CONSTANTES METIER
- * ================================================================ */
+/* == CONSTANTES METIER == */
 
 /* TVA appliquee sur le montant HT apres remise */
 #define TVA 0.20f
