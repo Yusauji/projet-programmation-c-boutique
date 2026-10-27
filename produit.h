@@ -5,9 +5,6 @@
 #include "Type.h"
 #include "utils.h"
 
-/* ============================================================
- *  GESTION DES PRODUITS
- * ============================================================ */
 
 /* Affiche le menu des actions possibles sur les produits
    (ajouter, modifier, supprimer, etc.) et renvoie le choix de l'utilisateur */
@@ -34,9 +31,7 @@ void  rechercherProduit(Boutique *b);
    (en dessous du seuil d'alerte) */
 void  afficherProduitsEnAlerte(Boutique *b);
 
-/* ============================================================
- *  FONCTIONS UTILITAIRES (utilisées en interne par les fonctions ci-dessus)
- * ============================================================ */
+
 
 /* Cherche un produit par sa référence.
    Renvoie un POINTEUR vers le produit trouvé, ou NULL s'il n'existe pas */
