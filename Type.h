@@ -5,19 +5,16 @@
 #include <stdlib.h>
 #include <string.h>
 
-/* TVA appliquee sur le montant HT apres remise */
 #define TVA 0.20f
 
-/* Frais de port et seuil d'exoneration (des 60 EUR HT brut) */
 #define FRAIS_PORT 5.90f
 #define SEUIL_PORT_OFFERT 60.0f
 
-/* Paliers de remise (sur montant HT brut) */
 #define PALIER_REMISE_5   100.0f    /* >= 100 EUR => 5 %  */
 #define PALIER_REMISE_10  300.0f    /* >= 300 EUR => 10 % */
 #define PALIER_REMISE_15  600.0f    /* >= 600 EUR => 15 % */
 
-/* Statuts de commande (max 19 caracteres + '\0') */
+/* Statuts de commande */
 #define STATUT_EN_COURS   "EN_COURS"
 #define STATUT_EXPEDIEE   "EXPEDIEE"
 #define STATUT_LIVREE     "LIVREE"
@@ -44,14 +41,12 @@
 #define CAPACITE_INIT_COMMANDES  2
 
 
-/* - Date - */
 typedef struct {
     int jour;     /* 1 a 31, valide selon le mois */
     int mois;     /* 1 a 12 (janvier = 1) */
     int annee;    /* 2000 a 2100 (gestion bissextile) */
 } Date;
 
-/* - Adresse - */
 typedef struct {
     char rue[TAILLE_RUE];
     char ville[TAILLE_VILLE];
@@ -59,7 +54,6 @@ typedef struct {
     char pays[TAILLE_PAYS];
 } Adresse;
 
-/* - Produit - */
 typedef struct {
     char reference[TAILLE_REFERENCE];   /* unique, non vide */
     char designation[TAILLE_DESIGNATION];
@@ -70,7 +64,7 @@ typedef struct {
     int   actif;                        /* 0 ou 1 (suppression logique) */
 } Produit;
 
-/* - LigneCommande - */
+/* LigneCommande */
 typedef struct {
     char refProduit[TAILLE_REFERENCE];  /* doit exister au catalogue */
     char designation[TAILLE_DESIGNATION]; /* figee au moment de la vente */
@@ -79,7 +73,6 @@ typedef struct {
     float sousTotalHT;                  /* calcule : quantite * prixUnitaireHT */
 } LigneCommande;
 
-/* -  Command - */
 typedef struct {
     int        numero;                  /* unique, attribue par Boutique */
     int        idClient;                /* doit exister */
@@ -98,7 +91,6 @@ typedef struct {
     Adresse    adresseLivraison;        /* recopiee a la creation */
 } Commande;
 
-/* - Client - */
 typedef struct {
     int        idClient;                /* unique, attribue par Boutique */
     char       nom[TAILLE_NOM];
@@ -113,7 +105,6 @@ typedef struct {
     int        actif;                    /* 0 ou 1 (suppression logique) */
 } Client;
 
-/* - Boutique (structure racine) - */
 typedef struct {
     char     nom[TAILLE_NOM_BOUTIQUE];
     Produit *produits;                   /* tableau dynamique (malloc) */
