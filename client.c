@@ -27,5 +27,19 @@ void ajouterClient(void)
     getchar();
 
     printf("Nom : ");
-    
+    fgets(nouveau.nom, sizeof(nouveau.nom), stdin);
+    nouveau.nom[strcspn(nouveau.nom, "\n")] = '\0';
+
+    printf("Prenom : ");
+    fgets(nouveau.prenom, sizeof(nouveau.prenom), stdin);
+    nouveau.prenom[strcspn(nouveau.prenom, "\n")] = '\0';
+
+    printf("Email : ");
+    fgets(nouveau.email, sizeof(nouveau.email), stdin);
+    nouveau.email[strcspn(nouveau.email, "\n")] = '\0';
+
+    printf("Telephone : ");
+    fgets(nouveau.telephone, sizeof(nouveau.telephone), stdin);
+    nouveau.telephone[strcspn(nouveau.telephone, "\n")] = '\0';
+
 }
