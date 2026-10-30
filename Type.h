@@ -1,120 +1,98 @@
 #ifndef TYPES_H
 #define TYPES_H
 
-#include <stdio.h>
-#include <stdlib.h>
-
-
-#define TVA 0.20f
-
-#define FRAIS_PORT 5.90f
-#define SEUIL_PORT_OFFERT 60.0f
-
-#define PALIER_REMISE_5   100.0f
-#define PALIER_REMISE_10  300.0f
-#define PALIER_REMISE_15  600.0f
-
-/* Statuts de commande */
-#define STATUT_EN_COURS   "EN_COURS"
-#define STATUT_EXPEDIEE   "EXPEDIEE"
-#define STATUT_LIVREE     "LIVREE"
-#define STATUT_ANNULEE    "ANNULEE"
-
-/* Tailles des champs de saisie */
-#define TAILLE_REFERENCE     12
-#define TAILLE_DESIGNATION  60
-#define TAILLE_CATEGORIE    30
-#define TAILLE_NOM           50
-#define TAILLE_EMAIL         80
-#define TAILLE_TELEPHONE     15
-#define TAILLE_STATUT        20
-#define TAILLE_RUE           80
-#define TAILLE_VILLE         50
-#define TAILLE_CODE_POSTAL    6
-#define TAILLE_PAYS          50
-#define TAILLE_NOM_BOUTIQUE  50
-
-/* Capacites initiales d'allocation dynamique */
-#define CAPACITE_INIT_PRODUITS  10
-#define CAPACITE_INIT_CLIENTS    8
-#define CAPACITE_INIT_LIGNES     4
-#define CAPACITE_INIT_COMMANDES  2
-
-
+/* 1. Date d'une commande */
 typedef struct {
-    int jour;     /* 1 a 31, valide selon le mois */
-    int mois;     /* 1 a 12 (janvier = 1) */
-    int annee;    /* 2000 a 2100 (gestion bissextile) */
+    int jour;
+    int mois;
+    int annee;
 } Date;
 
+/* 2. Adresse d'un client ou d'une commande */
 typedef struct {
-    char rue[TAILLE_RUE];
-    char ville[TAILLE_VILLE];
-    char codePostal[TAILLE_CODE_POSTAL];
-    char pays[TAILLE_PAYS];
+    char rue[80];
+    char ville[50];
+    char codePostal[6];
+    char pays[50];
 } Adresse;
 
+/* 3. Produit du catalogue */
 typedef struct {
-    char reference[TAILLE_REFERENCE];   /* unique, non vide */
-    char designation[TAILLE_DESIGNATION];
-    char categorie[TAILLE_CATEGORIE];
-    float prixUnitaireHT;               /* > 0 */
-    int   quantiteStock;                /* >= 0 */
-    int   seuilAlerte;                  /* >= 0 */
-    int   actif;                        /* 0 ou 1 (suppression logique) */
+    char reference[12];
+    char designation[60];
+    char categorie[30];
+    float prixUnitaireHT;
+    int quantiteStock;
+    int seuilAlerte;
+    int actif;
 } Produit;
 
-/* LigneCommande */
+/* 4. Une ligne dans une commande */
 typedef struct {
-    char refProduit[TAILLE_REFERENCE];  /* doit exister au catalogue */
-    char designation[TAILLE_DESIGNATION]; /* figee au moment de la vente */
-    int   quantite;                     /* 1 a stock dispo */
-    float prixUnitaireHT;                /* > 0, fige au moment de la vente */
-    float sousTotalHT;                  /* calcule : quantite * prixUnitaireHT */
+    char refProduit[12];
+    char designation[60];
+    int quantite;
+    float prixUnitaireHT;
+    float sousTotalHT;
 } LigneCommande;
 
-typedef struct {
-    int        numero;                  /* unique, attribue par Boutique */
-    int        idClient;                /* doit exister */
-    Date       dateCommande;            /* structure imbriquee */
-    char       statut[TAILLE_STATUT];   /* EN_COURS / EXPEDIEE / LIVREE / ANNULEE */
-    int        nbLignes;                /* nombre de lignes reelles */
-    int        capaciteLignes;          /* taille allouee du tableau */
-    LigneCommande *lignes;              /* tableau dynamique (malloc) */
-    float      montantBrutHT;           /* somme des sous-totaux */
-    float      tauxRemise;              /* 0, 5, 10 ou 15 */
-    float      montantRemise;           /* montantBrutHT * tauxRemise / 100 */
-    float      montantHT;               /* montantBrutHT - montantRemise */
-    float      montantTVA;              /* montantHT * TVA */
-    float      fraisPort;               /* 0 ou FRAIS_PORT */
-    float      montantTTC;              /* montantHT + montantTVA + fraisPort */
-    Adresse    adresseLivraison;        /* recopiee a la creation */
-} Commande;
+/* Declaration anticipee pour les pointeurs */
+typedef struct Commande Commande;
 
+/* 5. Commande d'un client */
+struct Commande {
+    int numero;
+    int idClient;
+    Date dateCommande;
+    char statut[20];
+
+    int nbLignes;
+    int capaciteLignes;
+    LigneCommande *lignes;
+
+    float montantBrutHT;
+    float tauxRemise;
+    float montantRemise;
+    float montantHT;
+    float montantTVA;
+    float montantTTC;
+    float fraisPort;
+
+    Adresse adresseLivraison;
+};
+
+/* 6. Client de la boutique */
 typedef struct {
-    int        idClient;                /* unique, attribue par Boutique */
-    char       nom[TAILLE_NOM];
-    char       prenom[TAILLE_NOM];
-    char       email[TAILLE_EMAIL];     /* contient @, unique */
-    char       telephone[TAILLE_TELEPHONE];
-    Adresse    adresse;                 /* structure imbriquee */
-    int        pointsFidelite;           /* >= 0, calcule */
-    int        nbCommandes;              /* nombre de commandes reelles */
-    int        capaciteCommandes;       /* taille allouee du tableau */
-    Commande  *commandes;               /* tableau dynamique (malloc) */
-    int        actif;                    /* 0 ou 1 (suppression logique) */
+    int idClient;
+    char nom[50];
+    char prenom[50];
+    char email[80];
+    char telephone[15];
+
+    Adresse adresse;
+    int pointsFidelite;
+
+    int nbCommandes;
+    int capaciteCommandes;
+    Commande *commandes;
+
+    int actif;
 } Client;
 
+/* 7. Structure principale de la boutique */
 typedef struct {
-    char     nom[TAILLE_NOM_BOUTIQUE];
-    Produit *produits;                   /* tableau dynamique (malloc) */
-    int      nbProduits;
-    int      capaciteProduits;
-    Client  *clients;                    /* tableau dynamique (malloc) */
-    int      nbClients;
-    int      capaciteClients;
-    int      numeroSuivant;              /* compteur de numeros de commande */
-    int      idClientSuivant;            /* compteur d'identifiants clients */
+    char nom[50];
+
+    Produit *produits;
+    int nbProduits;
+    int capaciteProduits;
+
+    Client *clients;
+    int nbClients;
+    int capaciteClients;
+
+    int numeroSuivant;
+    int idClientSuivant;
 } Boutique;
 
-#endif /* TYPES_H */
+#endif
