@@ -19,7 +19,13 @@
  * ========================================================================== */
 #include <stdio.h>
 #include <stdlib.h>
-
+#include <Fichiers.h>
+#include <Type.h>
+#include <client.h>
+#include <commande.h>
+#include <initialisation.h>
+#include <produit.h>
+#include <statistique.h>
 /* --------------------------------------------------------------------------
  * Lecture d'un choix au clavier (version simple, suffisant pour demarrer).
  * A remplacer plus tard par une saisie securisee (module utils.c).
