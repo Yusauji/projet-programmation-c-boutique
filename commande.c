@@ -1,70 +1,51 @@
+
 #include <stdio.h>
 #include <string.h>
 #include "commande.h"
 
-#define MAX_COMMANDES 100
-
-static Commande commandes[MAX_COMMANDES];
-static int nbCommandes = 0;
-
 void creeCommande(void)
 {
-    if (nbCommandes >= MAX_COMMANDES) {
-        printf("Impossible : liste des commandes pleine.\n");
-        return;
-    }
-
     Commande nouvelle = {0};
 
-    printf("\n Creer une commande \n");
+    printf("\n===== CREATION D'UNE COMMANDE =====\n");
 
-    printf("ID de la commande : ");
-    if (scanf("%d", &nouvelle.idCommande) != 1) {
-        printf("ID invalide.\n");
-        return;
-    }
+    printf("Numero de commande : ");
+    scanf("%d", &nouvelle.numero);
 
-    printf("Montant de la commande : ");
-    if (scanf("%f", &nouvelle.montant) != 1) {
-        printf("Montant invalide.\n");
-        return;
-    }
+    printf("ID du client : ");
+    scanf("%d", &nouvelle.idClient);
 
-    commandes[nbCommandes] = nouvelle;
-    nbCommandes++;
+    printf("Date de commande (format JJ/MM/AAAA) : ");
+    scanf("%15s", nouvelle.dateCommande.date);
 
-    printf("Commande ajoutee avec succes !\n");
+    strcpy(nouvelle.statut, "En attente");
+
+    nouvelle.nbLignes = 0;
+    nouvelle.capaciteLignes = 0;
+    nouvelle.lignes = NULL;
+
+    nouvelle.montantBrutHT = 0;
+    nouvelle.tauxRemise = 0;
+    nouvelle.montantRemise = 0;
+    nouvelle.montantHT = 0;
+    nouvelle.montantTVA = 0;
+    nouvelle.montantTTC = 0;
+    nouvelle.fraisPort = 0;
+
+    printf("\nCommande initialisee avec succes !\n");
 }
 
 void afficherUneCommande(void)
 {
-    int id;
+    Commande commande = {0};
 
-    printf("\n Afficher une commande \n");
+    printf("\n===== AFFICHER UNE COMMANDE =====\n");
 
-    if (nbCommandes == 0) {
-        printf("Aucune commande enregistree.\n");
-        return;
-    }
-
-    printf("Entrez l'ID de la commande : ");
-
-    if (scanf("%d", &id) != 1) {
-        printf("ID invalide.\n");
-        return;
-    }
-
-    for (int i = 0; i < nbCommandes; i++) {
-
-        if (commandes[i].idCommande == id) {
-
-            printf("\nCommande trouvee !\n");
-            printf("ID : %d\n", commandes[i].idCommande);
-            printf("Montant : %.2f euros\n", commandes[i].montant);
-
-            return;
-        }
-    }
-
-    printf("Aucune commande avec cet ID.\n");
+    printf("Numero : %d\n", commande.numero);
+    printf("ID client : %d\n", commande.idClient);
+    printf("Statut : %s\n", commande.statut);
+    printf("Nombre de lignes : %d\n", commande.nbLignes);
+    printf("Montant HT : %.2f euros\n", commande.montantHT);
+    printf("Montant TVA : %.2f euros\n", commande.montantTVA);
+    printf("Montant TTC : %.2f euros\n", commande.montantTTC);
 }
