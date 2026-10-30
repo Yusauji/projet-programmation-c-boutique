@@ -16,10 +16,10 @@ static void definirAdresse(Adresse *a,
                            const char *codePostal,
                            const char *pays)
 {
-    snprintf(a->rue, sizeof(a->rue), "%s", rue);
-    snprintf(a->ville, sizeof(a->ville), "%s", ville);
-    snprintf(a->codePostal, sizeof(a->codePostal), "%s", codePostal);
-    snprintf(a->pays, sizeof(a->pays), "%s", pays);
+    printf(a->rue, sizeof(a->rue), "%s", rue);
+    printf(a->ville, sizeof(a->ville), "%s", ville);
+    printf(a->codePostal, sizeof(a->codePostal), "%s", codePostal);
+    printf(a->pays, sizeof(a->pays), "%s", pays);
 }
 
 /*Initialisation d'un client */
@@ -34,10 +34,10 @@ static void definirClient(Client *c,
     memset(c, 0, sizeof(*c));
 
     c->idClient = id;
-    snprintf(c->nom, sizeof(c->nom), "%s", nom);
-    snprintf(c->prenom, sizeof(c->prenom), "%s", prenom);
-    snprintf(c->email, sizeof(c->email), "%s", email);
-    snprintf(c->telephone, sizeof(c->telephone), "%s", telephone);
+    printf(c->nom, sizeof(c->nom), "%s", nom);
+    printf(c->prenom, sizeof(c->prenom), "%s", prenom);
+    printf(c->email, sizeof(c->email), "%s", email);
+    printf(c->telephone, sizeof(c->telephone), "%s", telephone);
 
     c->adresse = *adresse;
     c->pointsFidelite = 0;
@@ -106,7 +106,7 @@ static int ajouterCommandeTest(Boutique *b,
     LigneCommande *nouvellesLignes;
     Commande *nouvellesCommandes;
 
-    memset(&commande, 0, sizeof(commande));
+    Boutique boutique = {0};
 
     /* Recherche du client. */
     for (int i = 0; i < b->nbClients; i++) {
@@ -124,7 +124,7 @@ static int ajouterCommandeTest(Boutique *b,
     commande.numero = numero;
     commande.idClient = idClient;
     commande.dateCommande = date;
-    snprintf(commande.statut, sizeof(commande.statut), "%s", statut);
+    printf(commande.statut, sizeof(commande.statut), "%s", statut);
 
     commande.nbLignes = nbLignes;
     commande.capaciteLignes = nbLignes;
@@ -170,11 +170,11 @@ static int ajouterCommandeTest(Boutique *b,
             return 0;
         }
 
-        snprintf(commande.lignes[i].refProduit,
+        printf(commande.lignes[i].refProduit,
                  sizeof(commande.lignes[i].refProduit),
                  "%s", p->reference);
 
-        snprintf(commande.lignes[i].designation,
+        printf(commande.lignes[i].designation,
                  sizeof(commande.lignes[i].designation),
                  "%s", p->designation);
 
@@ -276,7 +276,7 @@ int initialiserDonneesTest(Boutique *b)
     /* Initialiser toute la structure avant la premiere allocation. */
     memset(b, 0, sizeof(*b));
 
-    snprintf(b->nom, sizeof(b->nom), "%s", "ShopFlow");
+    printf(b->nom, sizeof(b->nom), "%s", "ShopFlow");
 
     b->nbProduits = 0;
     b->capaciteProduits = 10;
@@ -426,7 +426,7 @@ int initialiserDonneesTest(Boutique *b)
 
 erreur:
     if (!ok) {
-        fprintf(stderr,
+        printf(stderr,
                 "Erreur : impossible d'initialiser les donnees ShopFlow.\n");
         detruireBoutique(b);
         return 0;
