@@ -42,4 +42,34 @@ void ajouterClient(void)
     fgets(nouveau.telephone, sizeof(nouveau.telephone), stdin);
     nouveau.telephone[strcspn(nouveau.telephone, "\n")] = '\0';
 
+    nouveau.pointsFidelite = 0;
+    nouveau.nbCommandes = 0;
+    nouveau.capaciteCommandes = 0;
+    nouveau.commandes = NULL;
+    nouveau.actif = 1;
+
+    clients[nbClients] = nouveau;
+    nbClients++;
+
+    printf("Client ajoute avec succes !\n");
+}
+
+void afficherListeClients(void)
+{
+    printf("\n Liste des clients \n");
+
+    if (nbClients == 0) {
+        printf("Aucun client enregistre.\n");
+        return;
+    }
+
+    for (int i = 0; i < nbClients; i++) {
+        if (clients[i].actif) {
+            printf("ID : %d | Nom : %s %s | Email : %s\n",
+                   clients[i].idClient,
+                   clients[i].prenom,
+                   clients[i].nom,
+                   clients[i].email);
+        }
+    }
 }
