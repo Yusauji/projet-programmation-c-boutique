@@ -7,7 +7,7 @@ void creeCommande(void)
 {
     Commande nouvelle = {0};
 
-    printf("\n===== CREATION D'UNE COMMANDE =====\n");
+    printf("\n Creation de commande \n");
 
     printf("Numero de commande : ");
     scanf("%d", &nouvelle.numero);
@@ -39,7 +39,7 @@ void afficherUneCommande(void)
 {
     Commande commande = {0};
 
-    printf("\n===== AFFICHER UNE COMMANDE =====\n");
+    printf("\n Afficher une commande \n");
 
     printf("Numero : %d\n", commande.numero);
     printf("ID client : %d\n", commande.idClient);
