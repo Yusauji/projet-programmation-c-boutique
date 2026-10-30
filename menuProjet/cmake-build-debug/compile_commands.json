@@ -1,0 +1,8 @@
+[
+{
+  "directory": "/Users/kmimech/CLionProjects/menuProjet/cmake-build-debug",
+  "command": "/usr/bin/cc -g -std=gnu11 -arch arm64 -fcolor-diagnostics -o CMakeFiles/menuProjet.dir/main.c.o -c /Users/kmimech/CLionProjects/menuProjet/main.c",
+  "file": "/Users/kmimech/CLionProjects/menuProjet/main.c",
+  "output": "/Users/kmimech/CLionProjects/menuProjet/cmake-build-debug/CMakeFiles/menuProjet.dir/main.c.o"
+}
+]
