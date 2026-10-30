@@ -2,9 +2,6 @@
 #define _PRODUIT_H_
 
 
-#include "Type.h"
-#include "utils.h"
-
 
 /* Affiche le menu des actions possibles sur les produits
    (ajouter, modifier, supprimer, etc.) et renvoie le choix de l'utilisateur */

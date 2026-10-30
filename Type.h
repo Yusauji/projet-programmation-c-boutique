@@ -3,16 +3,16 @@
 
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
+
 
 #define TVA 0.20f
 
 #define FRAIS_PORT 5.90f
 #define SEUIL_PORT_OFFERT 60.0f
 
-#define PALIER_REMISE_5   100.0f    /* >= 100 EUR => 5 %  */
-#define PALIER_REMISE_10  300.0f    /* >= 300 EUR => 10 % */
-#define PALIER_REMISE_15  600.0f    /* >= 600 EUR => 15 % */
+#define PALIER_REMISE_5   100.0f
+#define PALIER_REMISE_10  300.0f
+#define PALIER_REMISE_15  600.0f
 
 /* Statuts de commande */
 #define STATUT_EN_COURS   "EN_COURS"
@@ -21,7 +21,7 @@
 #define STATUT_ANNULEE    "ANNULEE"
 
 /* Tailles des champs de saisie */
-#define TAILLE_REFERENCE     12   /* "PRD-0001" + '\0' */
+#define TAILLE_REFERENCE     12
 #define TAILLE_DESIGNATION  60
 #define TAILLE_CATEGORIE    30
 #define TAILLE_NOM           50
@@ -30,7 +30,7 @@
 #define TAILLE_STATUT        20
 #define TAILLE_RUE           80
 #define TAILLE_VILLE         50
-#define TAILLE_CODE_POSTAL    6   /* 5 chiffres + '\0' */
+#define TAILLE_CODE_POSTAL    6
 #define TAILLE_PAYS          50
 #define TAILLE_NOM_BOUTIQUE  50
 
