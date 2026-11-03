@@ -14,33 +14,29 @@ void ajouterClient(void)
         printf("La liste est pleine, impossible d'ajouter un client \n");
         return;
     }
+
     Client nouveau = {0};
 
     printf("\n Ajouter un client \n");
 
     printf("ID client : ");
-    if (scanf("%d",&nouveau.idClient) !=1)
+    if (scanf("%d", &nouveau.idClient) != 1)
     {
         printf("Erreur ID invalide \n");
         return;
     }
-    getchar();
 
     printf("Nom : ");
-    fgets(nouveau.nom, sizeof(nouveau.nom), stdin);
-    nouveau.nom[strcspn(nouveau.nom, "\n")] = '\0';
+    scanf(" %49[^\n]", nouveau.nom);
 
     printf("Prenom : ");
-    fgets(nouveau.prenom, sizeof(nouveau.prenom), stdin);
-    nouveau.prenom[strcspn(nouveau.prenom, "\n")] = '\0';
+    scanf(" %49[^\n]", nouveau.prenom);
 
     printf("Email : ");
-    fgets(nouveau.email, sizeof(nouveau.email), stdin);
-    nouveau.email[strcspn(nouveau.email, "\n")] = '\0';
+    scanf(" %79s", nouveau.email);
 
     printf("Telephone : ");
-    fgets(nouveau.telephone, sizeof(nouveau.telephone), stdin);
-    nouveau.telephone[strcspn(nouveau.telephone, "\n")] = '\0';
+    scanf(" %14s", nouveau.telephone);
 
     nouveau.pointsFidelite = 0;
     nouveau.nbCommandes = 0;
@@ -52,6 +48,40 @@ void ajouterClient(void)
     nbClients++;
 
     printf("Client ajoute avec succes !\n");
+}
+
+void modifierClient(void)
+{
+    int id;
+    int trouve = 0;
+
+    printf("\n--Modifier Client--\n");
+    printf("ID client : ");
+    if (scanf("%d",&id)!=1)
+    {
+        printf("Erreur ID invalide \n");
+        return;
+    }
+    for (int i = 0; i < nbClients; i++)
+    {
+        if (listeClients[i].idClient == id && listeClients[i].actif == 1);
+    }
+    trouve = 1;
+    printf("\nClient trouve\n");
+    printf("Nouveau nom : ");
+    scanf(" %49[^\n]", listeClients[i].nom);
+
+    printf("Nouveau prenom : ");
+    scanf(" %49[^\n]", listeClients[i].prenom);
+
+    printf("Nouvel email : ");
+    scanf(" %79s", listeClients[i].email);
+
+    printf("Nouveau telephone : ");
+    scanf(" %14s", listeClients[i].telephone);
+
+    printf("\nClient modifie avec succes !\n");
+    break;
 }
 
 void afficherListeClients(void)
