@@ -3,4 +3,7 @@ project(menuProjet C)
 
 set(CMAKE_C_STANDARD 11)
 
-add_executable(menuProjet main.c)
+add_executable(GestionClients
+        main.c
+        client.c
+)
