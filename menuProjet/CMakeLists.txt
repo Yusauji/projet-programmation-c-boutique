@@ -5,5 +5,7 @@ set(CMAKE_C_STANDARD 11)
 
 add_executable(GestionClients
         main.c
-        client.c
+        ../client.c
 )
+
+target_include_directories(GestionClients PRIVATE ..)
