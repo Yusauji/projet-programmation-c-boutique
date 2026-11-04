@@ -2,10 +2,13 @@
 #include <stdlib.h>
 #include "client.h"
 
+#ifndef MAX_CLIENTS
 #define MAX_CLIENTS 100
+#endif
 
-static Client clients[MAX_CLIENTS];
-static int nbClients = 0;
+/* Pas de "static" : ces variables sont déclarées "extern" dans client.h */
+Client listeClients[MAX_CLIENTS];
+int nbClients = 0;
 
 void ajouterClient(void)
 {
@@ -23,6 +26,7 @@ void ajouterClient(void)
     if (scanf("%d", &nouveau.idClient) != 1)
     {
         printf("Erreur ID invalide \n");
+        while (getchar() != '\n');   /* vide le buffer */
         return;
     }
 
@@ -44,7 +48,7 @@ void ajouterClient(void)
     nouveau.commandes = NULL;
     nouveau.actif = 1;
 
-    clients[nbClients] = nouveau;
+    listeClients[nbClients] = nouveau;
     nbClients++;
 
     printf("Client ajoute avec succes !\n");
@@ -57,31 +61,39 @@ void modifierClient(void)
 
     printf("\n--Modifier Client--\n");
     printf("ID client : ");
-    if (scanf("%d",&id)!=1)
+    if (scanf("%d", &id) != 1)
     {
         printf("Erreur ID invalide \n");
+        while (getchar() != '\n');
         return;
     }
+
     for (int i = 0; i < nbClients; i++)
     {
-        if (listeClients[i].idClient == id && listeClients[i].actif == 1);
+        if (listeClients[i].idClient == id && listeClients[i].actif == 1)
+        {
+            trouve = 1;
+            printf("\nClient trouve\n");
+
+            printf("Nouveau nom : ");
+            scanf(" %49[^\n]", listeClients[i].nom);
+
+            printf("Nouveau prenom : ");
+            scanf(" %49[^\n]", listeClients[i].prenom);
+
+            printf("Nouvel email : ");
+            scanf(" %79s", listeClients[i].email);
+
+            printf("Nouveau telephone : ");
+            scanf(" %14s", listeClients[i].telephone);
+
+            printf("\nClient modifie avec succes !\n");
+            break;
+        }
     }
-    trouve = 1;
-    printf("\nClient trouve\n");
-    printf("Nouveau nom : ");
-    scanf(" %49[^\n]", listeClients[i].nom);
 
-    printf("Nouveau prenom : ");
-    scanf(" %49[^\n]", listeClients[i].prenom);
-
-    printf("Nouvel email : ");
-    scanf(" %79s", listeClients[i].email);
-
-    printf("Nouveau telephone : ");
-    scanf(" %14s", listeClients[i].telephone);
-
-    printf("\nClient modifie avec succes !\n");
-    break;
+    if (!trouve)
+        printf("Client introuvable.\n");
 }
 
 void supprimerClient(void)
@@ -94,16 +106,15 @@ void supprimerClient(void)
     if (scanf("%d", &id) != 1)
     {
         printf("ID invalide.\n");
+        while (getchar() != '\n');
         return;
     }
 
     for (int i = 0; i < nbClients; i++)
     {
-        if (listeClients[i].idClient == id &&
-            listeClients[i].actif == 1)
+        if (listeClients[i].idClient == id && listeClients[i].actif == 1)
         {
             listeClients[i].actif = 0;
-
             printf("\nClient supprime avec succes !\n");
             return;
         }
@@ -136,10 +147,8 @@ void afficherListeClients(void)
             printf("Prenom : %s\n", listeClients[i].prenom);
             printf("Email : %s\n", listeClients[i].email);
             printf("Telephone : %s\n", listeClients[i].telephone);
-            printf("Points fidelite : %d\n",
-                   listeClients[i].pointsFidelite);
-            printf("Nombre de commandes : %d\n",
-                   listeClients[i].nbCommandes);
+            printf("Points fidelite : %d\n", listeClients[i].pointsFidelite);
+            printf("Nombre de commandes : %d\n", listeClients[i].nbCommandes);
         }
     }
 
