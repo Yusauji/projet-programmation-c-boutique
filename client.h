@@ -4,9 +4,10 @@
 #include "Type.h"
 
 
-extern Client *listeClients;
-extern int     nbClients;
-extern int     capaciteClients;
+#define MAX_CLIENTS 100
+
+extern Client listeClients[MAX_CLIENTS];
+extern int nbClients;
 
 void ajouterClient(void);
 

@@ -7,7 +7,7 @@
 #endif
 
 /* Pas de "static" : ces variables sont déclarées "extern" dans client.h */
-Client listeClients[MAX_CLIENTS];
+extern Client listeClients[MAX_CLIENTS];
 int nbClients = 0;
 
 void ajouterClient(void)
