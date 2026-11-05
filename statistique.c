@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <string.h>
 #include "statistique.h"
+
 void afficherChiffreAffaires(const Boutique *boutique)
 {
     float chiffreAffairesHT = 0.0f;
@@ -22,7 +23,7 @@ void afficherChiffreAffaires(const Boutique *boutique)
             if (strcmp(commande->statut, "ANNULEE") == 0) {
                 continue;
             }
-
+            
             chiffreAffairesHT += commande->montantHT;
             chiffreAffairesTTC += commande->montantTTC;
             nombreCommandes++;
