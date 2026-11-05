@@ -4,7 +4,6 @@
 
 #include "initialisation.h"
 
-/* Une ligne de commande*/
 typedef struct {
     int indiceProduit;
     int quantite;
